@@ -1,0 +1,26 @@
+{
+  "shortlist": [],
+  "bids": [
+    {
+      "id": "bid-1001",
+      "propertyId": "tcb-mosman-01",
+      "title": "Mosman Harbour Pavilion",
+      "location": "Mosman, Sydney NSW",
+      "amount": 2790000,
+      "status": "Under Review",
+      "date": "Active Campaign"
+    },
+    {
+      "id": "bid-1002",
+      "propertyId": "tcb-broadbeach-02",
+      "title": "Broadbeach Modernist Villa",
+      "location": "Broadbeach, Gold Coast QLD",
+      "amount": 1920000,
+      "status": "Accepted",
+      "date": "Private Treaty"
+    }
+  ],
+  "inquiries": [],
+  "newsletter": [],
+  "users": []
+}

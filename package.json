@@ -1,0 +1,16 @@
+{
+  "name": "tcb-realty-platform",
+  "version": "2.0.0",
+  "description": "TCB Realty luxury real estate marketplace, advisory platform, and REST API server.",
+  "type": "module",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node --watch server/app.js",
+    "check": "node --check server/app.js && node --check server/utils/storage.js && node --check public/js/api.js && node --check public/js/features.js && node --check public/js/listings.js && node --check public/js/main.js && node --check public/js/dropdown.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

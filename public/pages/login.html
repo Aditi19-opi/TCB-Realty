@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e0d0c" />
+    <title>Client &amp; Vendor Portal — TCB Realty</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header class="login-header">
+      <div class="site-nav">
+        <div class="nav-topbar">
+          <div class="nav-topbar-inner">
+            <span class="nav-tagline">Australia • Private Client Advisory</span>
+            <div class="nav first">
+              <a href="practice.html">Buy</a>
+              <a href="contact.html?type=sell">Sell</a>
+              <a href="contact.html">Contact Us</a>
+            </div>
+          </div>
+        </div>
+        <nav>
+          <a href="../index.html" class="logo" aria-label="TCB Realty Home"></a>
+          <div class="wrapper">
+            <div class="nav secondnav">
+              <a href="../index.html">Home</a>
+              <a href="practice.html">Real Estate Marketplace</a>
+              <a href="trial.html">Luxury Marketplace</a>
+              <div class="nav-dropdown-wrap">
+                <a href="about.html" class="aboutUs">
+                  About Us <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                </a>
+                <div class="new-dropdown">
+                  <a href="about.html">Our Story <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="people.html">Our People <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="service.html">Our Services <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="inter.html">International Services <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+              <a href="tcb.html">TCB Studios</a>
+              <a href="concierge.html">Concierge</a>
+            </div>
+          </div>
+          <div class="nav-actions">
+            <a href="contact.html" class="nav-contact-pill">Contact</a>
+            <a href="login.html" class="icon">
+              <i class="fa-regular fa-user"></i> Log In
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="menu">
+        <ul class="menu-links">
+          <li><i class="fa-solid fa-xmark remove"></i></li>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="practice.html">Real Estate Marketplace</a></li>
+          <li><a href="trial.html">Luxury Marketplace</a></li>
+          <li class="about-data">
+            <div class="down">
+              <div class="flex-data">
+                <a href="about.html">About Us</a>
+              </div>
+              <div class="flex-data open">
+                <i class="fa-solid fa-angle-down"></i>
+              </div>
+            </div>
+            <ul class="dropdown-content content-show">
+              <li><a href="people.html">Our People</a></li>
+              <li><a href="service.html">Our Services</a></li>
+              <li><a href="inter.html">International Services</a></li>
+            </ul>
+          </li>
+          <li><a href="tcb.html">TCB Studios</a></li>
+          <li><a href="concierge.html">Concierge</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="practice.html">Buy</a></li>
+          <li><a href="contact.html?type=sell">Sell</a></li>
+          <li><a href="login.html">Log In</a></li>
+        </ul>
+      </div>
+
+      <div class="auth-stage">
+        <div class="auth-intro hero-animate">
+          <span class="eyebrow eyebrow--light">buy.tcbrealty.com.au</span>
+          <h1>Private Buyer &amp; Vendor Access</h1>
+          <p>
+            Sign in to submit verified offers, track live campaign activity, or
+            manage your property sale from a dedicated vendor dashboard.
+          </p>
+          <div class="auth-perks">
+            <div class="auth-perk">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Place secure bids and monitor live offers in real time</span>
+            </div>
+            <div class="auth-perk">
+              <i class="fa-solid fa-gauge-high"></i>
+              <span>Dedicated vendor dashboard with live market insights</span>
+            </div>
+            <div class="auth-perk">
+              <i class="fa-solid fa-bell"></i>
+              <span>Instant notifications on new off-market &amp; prestige releases</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-card hero-animate-delay-1">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab is-active" data-mode="signin">
+              Sign In
+            </button>
+            <button type="button" class="auth-tab" data-mode="signup">
+              Create Account
+            </button>
+          </div>
+
+          <div class="auth-role-row" role="group" aria-label="Account Role">
+            <button type="button" class="role-chip is-active" data-role="Private Buyer">
+              <i class="fa-solid fa-key"></i> Private Buyer
+            </button>
+            <button type="button" class="role-chip" data-role="Property Vendor">
+              <i class="fa-solid fa-building"></i> Property Vendor
+            </button>
+          </div>
+
+          <form novalidate>
+            <div class="auth-field auth-signup-only">
+              <label for="authName">Full Name</label>
+              <div class="auth-input-wrap">
+                <input id="authName" name="fullName" type="text" placeholder="Jonathan Mercer" autocomplete="name" />
+              </div>
+              <span class="field-error" data-error-for="fullName"></span>
+            </div>
+
+            <div class="auth-field">
+              <label for="authEmail">Email Address</label>
+              <div class="auth-input-wrap">
+                <input id="authEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required />
+              </div>
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+
+            <div class="auth-field">
+              <label for="authPassword">Password</label>
+              <div class="auth-input-wrap">
+                <input id="authPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="toggle-pass" aria-label="Toggle password visibility">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <div class="strength-meter auth-signup-only" aria-live="polite">
+                <div class="strength-track"><div class="strength-bar" id="strengthBar"></div></div>
+                <span class="strength-label" id="strengthLabel">Strength</span>
+              </div>
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+
+            <div class="auth-field auth-signup-only">
+              <label for="authConfirmPassword">Confirm Password</label>
+              <div class="auth-input-wrap">
+                <input id="authConfirmPassword" name="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" />
+                <button type="button" class="toggle-pass" aria-label="Toggle confirm password visibility">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <span class="field-error" data-error-for="confirmPassword"></span>
+            </div>
+
+            <div class="auth-meta">
+              <label><input type="checkbox" id="rememberMe" /> Keep me signed in</label>
+              <button type="button" id="forgotToggleBtn" style="background:none;border:none;color:var(--bg-oxblood);font-weight:600;cursor:pointer;font-size:0.8rem;">
+                Forgot password?
+              </button>
+            </div>
+
+            <button type="submit" class="learn auth-submit">
+              Sign In as Private Buyer
+            </button>
+            <div style="text-align:center;margin-top:12px;">
+              <a href="dashboard.html" style="font-size:0.8rem;color:var(--ink-secondary);text-decoration:underline;">
+                Preview Live Buyer &amp; Vendor Dashboard &rarr;
+              </a>
+            </div>
+            <div class="form-feedback" aria-live="polite"></div>
+          </form>
+
+          <div class="forgot-panel" id="forgotPanel">
+            <p style="font-size:0.82rem;color:var(--ink-secondary);margin-bottom:10px;">
+              Enter your registered email to receive a secure portal reset link.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="email" id="forgotEmail" placeholder="name@example.com" style="flex:1;min-width:170px;padding:9px 12px;border-radius:8px;border:1px solid var(--border-strong);background:#fff;font-size:0.84rem;" />
+              <button type="button" class="learn" id="forgotSendBtn" style="padding:9px 16px;">Send Reset</button>
+            </div>
+            <div class="field-error" id="forgotFeedback" style="margin-top:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <footer>
+      <div class="footer">
+        <div class="footer-flex">
+          <h5>Quick Links</h5>
+          <a href="../index.html">Home</a>
+          <a href="trial.html">Luxury Marketplace</a>
+          <a href="tcb.html">TCB Studio</a>
+          <a href="about.html">About Us</a>
+          <a href="concierge.html">Concierge</a>
+          <a href="practice.html">Real Estate Marketplace</a>
+        </div>
+        <div class="footer-flex">
+          <h5>Luxury Marketplace</h5>
+          <a href="practice.html">Buy</a>
+          <a href="contact.html?type=sell">Sell</a>
+        </div>
+        <div class="footer-flex">
+          <h5>About Us</h5>
+          <a href="about.html">Our Story</a>
+          <a href="people.html">Our People</a>
+          <a href="service.html">Our Services</a>
+          <a href="inter.html">International Services</a>
+        </div>
+        <div class="footer-flex">
+          <h5>Client Access</h5>
+          <a href="contact.html">Contact Us</a>
+          <a href="login.html">Client &amp; Vendor Log In</a>
+        </div>
+      </div>
+      <hr class="header-2" />
+      <div class="last-line">
+        <div class="line-logo"></div>
+        <p>© 2024 TCB Realty &amp; Luxury Marketplace. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/features.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

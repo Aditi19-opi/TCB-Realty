@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e0d0c" />
+    <title>Real Estate Marketplace — TCB Realty</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header class="nextPage">
+      <div class="site-nav">
+        <div class="nav-topbar">
+          <div class="nav-topbar-inner">
+            <span class="nav-tagline">Australia • Private Client Advisory</span>
+            <div class="nav first">
+              <a href="practice.html">Buy</a>
+              <a href="contact.html?type=sell">Sell</a>
+              <a href="contact.html">Contact Us</a>
+            </div>
+          </div>
+        </div>
+        <nav>
+          <a href="../index.html" class="logo" aria-label="TCB Realty Home"></a>
+          <div class="wrapper">
+            <div class="nav secondnav">
+              <a href="../index.html" class="activew">Home</a>
+              <a href="practice.html" class="activew">Real Estate Marketplace</a>
+              <a href="trial.html" class="activew">Luxury Marketplace</a>
+              <div class="nav-dropdown-wrap">
+                <a href="about.html" class="aboutUs">
+                  About Us <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                </a>
+                <div class="new-dropdown real-dropdown">
+                  <a href="about.html">Our Story <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="people.html">Our People <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="service.html">Our Services <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="inter.html">International Services <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+              <a href="tcb.html">TCB Studios</a>
+              <a href="concierge.html">Concierge</a>
+            </div>
+          </div>
+          <div class="nav-actions">
+            <a href="contact.html" class="nav-contact-pill">Contact</a>
+            <a href="login.html" class="icon">
+              <i class="fa-regular fa-user"></i> Log In
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+      <div class="real">
+        <div class="menu real-menu">
+          <ul class="menu-links">
+            <li><i class="fa-solid fa-xmark remove"></i></li>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="practice.html">Real Estate Marketplace</a></li>
+            <li><a href="trial.html">Luxury Marketplace</a></li>
+            <li class="about-data">
+              <div class="down">
+                <div class="flex-data">
+                  <a href="about.html">About Us</a>
+                </div>
+                <div class="flex-data open">
+                  <i class="fa-solid fa-angle-down"></i>
+                </div>
+              </div>
+              <ul class="dropdown-content content-show">
+                <li><a href="people.html">Our People</a></li>
+                <li><a href="service.html">Our Services</a></li>
+                <li><a href="inter.html">International Services</a></li>
+              </ul>
+            </li>
+            <li><a href="tcb.html">TCB Studios</a></li>
+            <li><a href="concierge.html">Concierge</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="practice.html">Buy</a></li>
+            <li><a href="contact.html?type=sell">Sell</a></li>
+            <li><a href="login.html">Log In</a></li>
+          </ul>
+        </div>
+
+        <div class="real-text">
+          <span class="hero-kicker hero-animate">Residential &amp; Coastal Estates</span>
+          <h1 class="hero-animate">Explore Real Estate Properties</h1>
+          <p class="hero-lead hero-animate-delay-1">
+            Discover curated homes across Sydney, Brisbane, Melbourne, Perth, and
+            Australia’s premier coastal regions.
+          </p>
+          <div class="input hero-animate-delay-2">
+            <form class="search-form">
+              <div class="input-flex">
+                <i class="fa-solid fa-location-dot"></i>
+                <input
+                  type="text"
+                  placeholder="City, Region, Country"
+                  required
+                />
+              </div>
+              <div class="custom-dropdown" id="priceDropdown">
+                <div class="dropdown-trigger">
+                  <span class="dropdown-text">Any Price</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="dropdown-menu">
+                  <div class="dropdown-option" data-value="">Any Price</div>
+                  <div class="dropdown-option" data-value="0-500k">$0 - $500k</div>
+                  <div class="dropdown-option" data-value="500k-1m">$500k - $1M</div>
+                  <div class="dropdown-option" data-value="1m-2m">$1M - $2M</div>
+                  <div class="dropdown-option" data-value="2m+">$2M+</div>
+                </div>
+                <input type="hidden" name="price" id="price" value="" />
+              </div>
+              <div class="custom-dropdown" id="bedsDropdown">
+                <div class="dropdown-trigger">
+                  <span class="dropdown-text">Any Beds</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="dropdown-menu">
+                  <div class="dropdown-option" data-value="">Any Beds</div>
+                  <div class="dropdown-option" data-value="1">1 Bed</div>
+                  <div class="dropdown-option" data-value="2">2 Beds</div>
+                  <div class="dropdown-option" data-value="3">3 Beds</div>
+                  <div class="dropdown-option" data-value="4">4+ Beds</div>
+                </div>
+                <input type="hidden" name="beds" id="beds" value="" />
+              </div>
+              <button type="submit" class="search-btn">Search</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="tags">
+      <div class="tags-flex">
+        <div class="tags-item"><img src="../assets/t-7.png" alt="Partner brand" class="tags-img" /></div>
+        <div class="tags-item"><img src="../assets/t-6.png" alt="Partner brand" class="tags-img" /></div>
+        <div class="tags-item"><img src="../assets/t-5.png" alt="Partner brand" class="tags-img" /></div>
+        <div class="tags-item"><img src="../assets/t-4.png" alt="Partner brand" class="tags-img" /></div>
+        <div class="tags-item"><img src="../assets/t-3.png" alt="Partner brand" class="tags-img" /></div>
+        <div class="tags-item"><img src="../assets/t-2.png" alt="Partner brand" class="tags-img" /></div>
+        <div class="tags-item"><img src="../assets/t-1.png" alt="Partner brand" class="tags-img" /></div>
+      </div>
+    </section>
+
+    <section class="marketplace-live" id="liveCatalog">
+      <div class="section-bar" data-reveal>
+        <div>
+          <span class="eyebrow">Interactive Property Catalog</span>
+          <h2>Browse &amp; Filter Residences</h2>
+        </div>
+        <div class="results-meta" id="resultsMeta">Showing 12 residences</div>
+      </div>
+
+      <div class="filter-toolbar" data-reveal>
+        <div class="type-pills" role="group" aria-label="Filter by property style">
+          <button type="button" class="type-pill is-active" data-type="All">All</button>
+          <button type="button" class="type-pill" data-type="Waterfront">Waterfront</button>
+          <button type="button" class="type-pill" data-type="Villa">Villa</button>
+          <button type="button" class="type-pill" data-type="Architectural">Architectural</button>
+          <button type="button" class="type-pill" data-type="Estate">Estate</button>
+        </div>
+        <div class="filter-right">
+          <select id="sortListings" class="sort-select" aria-label="Sort residences">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="beds-desc">Bedrooms: Most first</option>
+          </select>
+          <button type="button" class="reset-filters-btn" id="resetFilters">Reset</button>
+        </div>
+      </div>
+
+      <div class="container-flex" id="liveListingsGrid"></div>
+      <div class="pagination-bar" id="listingsPagination"></div>
+    </section>
+
+    <hr class="space" />
+
+    <section class="adore">
+      <div class="adore-flex" data-reveal>
+        <div class="adore-text">
+          <span class="eyebrow">Handpicked Collection</span>
+          <h2>Houses You'll Adore</h2>
+        </div>
+        <div class="adore-text-icon">
+          <i class="fa-solid fa-angle-left" role="button" aria-label="Previous listing"></i>
+          <i class="fa-solid fa-angle-right" role="button" aria-label="Next listing"></i>
+        </div>
+      </div>
+      <div class="container-flex">
+        <div class="container-flex-1" data-property-id="tcb-mosman-01" data-reveal data-delay="0">
+          <span class="property-badge">Waterfront</span>
+          <img src="../assets/p-4.png" alt="Mosman Harbour Pavilion" class="sixth-img" loading="lazy" />
+          <div class="img-text">
+            <div class="img-text-flex">
+              <h4>$2,850,000</h4>
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i>Mosman Harbour Pavilion, Sydney</p>
+          </div>
+        </div>
+        <div class="container-flex-1" data-property-id="tcb-broadbeach-02" data-reveal data-delay="80">
+          <span class="property-badge">Featured</span>
+          <img src="../assets/f-4.png" alt="Broadbeach Modernist Villa" class="seven-img" loading="lazy" />
+          <div class="img-text">
+            <div class="img-text-flex">
+              <h4>$1,920,000</h4>
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i>Broadbeach Modernist Villa, QLD</p>
+          </div>
+        </div>
+        <div class="container-flex-1" data-property-id="tcb-bowral-03" data-reveal data-delay="160">
+          <span class="property-badge">Estate</span>
+          <img src="../assets/p-5.png" alt="Bowral Heritage Manor" class="eight-img" loading="lazy" />
+          <div class="img-text">
+            <div class="img-text-flex">
+              <h4>$1,640,000</h4>
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i>Bowral Heritage Manor, NSW</p>
+          </div>
+        </div>
+        <div class="container-flex-1" data-property-id="tcb-newfarm-04" data-reveal data-delay="240">
+          <span class="property-badge">Adored</span>
+          <img src="../assets/p-6.png" alt="New Farm Maple Residence" class="nine-img" loading="lazy" />
+          <div class="img-text">
+            <div class="img-text-flex">
+              <h4>$1,380,000</h4>
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i>New Farm Maple Residence, Brisbane</p>
+          </div>
+        </div>
+      </div>
+      <div class="btn">
+        <a href="trial.html" class="learn view">View All Listings</a>
+      </div>
+    </section>
+
+    <hr class="space" />
+
+    <section class="weekly">
+      <div class="weekly-flex" data-reveal>
+        <span class="eyebrow">Editor's Selection</span>
+        <h2>Weekly Highlight</h2>
+        <h5>Architectural Oasis With Panoramic Grounds</h5>
+        <p>
+          Selected by our senior advisory team for its rare proportions,
+          natural light, and indoor-outdoor entertaining terraces. Designed for
+          effortless family living and private entertaining in one of Australia’s
+          most sought-after residential enclaves.
+        </p>
+      </div>
+      <div class="weekly-flex" data-reveal data-delay="120">
+        <div class="container-flex">
+          <div class="container-flex-1" data-property-id="tcb-vaucluse-12">
+            <span class="property-badge">Weekly Highlight</span>
+            <img src="../assets/new.jpg" alt="Vaucluse Ridge Estate" class="sixth-img" loading="lazy" />
+            <div class="img-text image-text">
+              <div class="img-text-flex">
+                <h4>$3,650,000</h4>
+                <i class="fa-regular fa-heart"></i>
+              </div>
+              <p><i class="fa-solid fa-location-dot"></i>Vaucluse Ridge Estate, Sydney</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="space" />
+
+    <section class="trending">
+      <div class="trending-flex" data-reveal>
+        <div class="trend-text">
+          <span class="eyebrow">High Demand</span>
+          <h2>Trending</h2>
+          <p>
+            Residences generating the strongest buyer inquiries, private
+            inspections, and early offer activity across our national network.
+          </p>
+          <a href="trial.html" class="learn">See All</a>
+          <div class="adore-text-icon">
+            <i class="fa-solid fa-angle-left" role="button" aria-label="Previous trending property"></i>
+            <i class="fa-solid fa-angle-right" role="button" aria-label="Next trending property"></i>
+          </div>
+        </div>
+      </div>
+      <div class="container-flex cards-3">
+        <div class="container-flex-1" data-property-id="tcb-bondi-05" data-reveal data-delay="0">
+          <img src="../assets/f-2.png" alt="Bondi Coastal Minimalist" class="sixth-img" loading="lazy" />
+          <div class="img-text">
+            <div class="img-text-flex">
+              <h4>$2,450,000</h4>
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i>Bondi Coastal Minimalist, NSW</p>
+          </div>
+        </div>
+        <div class="container-flex-1" data-property-id="tcb-toorak-07" data-reveal data-delay="80">
+          <img src="../assets/q-3.png" alt="Toorak Courtyard Sanctuary" class="seven-img" loading="lazy" />
+          <div class="img-text">
+            <div class="img-text-flex">
+              <h4>$3,150,000</h4>
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i>Toorak Courtyard Sanctuary, Melbourne</p>
+          </div>
+        </div>
+        <div class="container-flex-1" data-property-id="tcb-cottesloe-06" data-reveal data-delay="160">
+          <img src="../assets/q-2.png" alt="Cottesloe Sunset Terrace" class="eight-img" loading="lazy" />
+          <div class="img-text">
+            <div class="img-text-flex">
+              <h4>$1,750,000</h4>
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i>Cottesloe Sunset Terrace, Perth</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="space" />
+
+    <section class="market">
+      <div class="adore-flex" data-reveal>
+        <div class="adore-text">
+          <span class="eyebrow">Just Released</span>
+          <h2>New To Market</h2>
+        </div>
+        <div class="adore-text-icon">
+          <i class="fa-solid fa-angle-left" role="button" aria-label="Previous new listing"></i>
+          <i class="fa-solid fa-angle-right" role="button" aria-label="Next new listing"></i>
+        </div>
+      </div>
+      <div class="container-flex height">
+        <div class="container-flex-1 new-height" data-reveal data-delay="0">
+          <span class="property-badge">New</span>
+          <img src="../assets/ma-1.png" alt="New coastal estate" class="sixth-img" />
+          <div class="img-text">
+            <div class="img-text-flex">
+              <h4>$1,201,000</h4>
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i>Noosa Heads Villa, QLD</p>
+          </div>
+        </div>
+        <div class="container-flex-1 new-height" data-reveal data-delay="80">
+          <span class="property-badge">New</span>
+          <img src="../assets/ma-2.png" alt="Poolside architectural home" class="seven-img" />
+          <div class="img-text">
+            <div class="img-text-flex">
+              <h4>$1,201,000</h4>
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i>Paddington Residence, Sydney</p>
+          </div>
+        </div>
+        <div class="container-flex-1 new-height" data-reveal data-delay="160">
+          <span class="property-badge">New</span>
+          <img src="../assets/ma-3.png" alt="Contemporary brick and glass estate" class="eight-img" />
+          <div class="img-text">
+            <div class="img-text-flex">
+              <h4>$1,201,000</h4>
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i>Brighton Courtyard Home, VIC</p>
+          </div>
+        </div>
+        <div class="container-flex-1 new-height" data-reveal data-delay="240">
+          <span class="property-badge">New</span>
+          <img src="../assets/ma-4.png" alt="Elevated hillside villa" class="nine-img" />
+          <div class="img-text">
+            <div class="img-text-flex">
+              <h4>$1,201,000</h4>
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i>Ascot Hillside Estate, Brisbane</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lorem">
+      <div class="bg-color" data-reveal>
+        <div class="border">Why TCB Marketplace</div>
+        <h2>Precision Representation for Modern Property Transactions</h2>
+        <div class="flex">
+          <div class="flexbox">
+            <div class="center-flex">
+              <i class="fa-regular fa-message"></i>
+              <h5>Direct Offer Communication</h5>
+              <p>
+                Connect with dedicated advisors and follow structured offer
+                updates with complete clarity from inspection to settlement.
+              </p>
+            </div>
+          </div>
+          <div class="flexbox">
+            <div class="center-flex">
+              <i class="fa-solid fa-shield"></i>
+              <h5>Verified Buyer Confidence</h5>
+              <p>
+                Registered participants undergo straightforward verification so
+                vendors and buyers negotiate on trusted footing.
+              </p>
+            </div>
+          </div>
+          <div class="flexbox">
+            <div class="center-flex">
+              <i class="fa-regular fa-house"></i>
+              <h5>Curated National Portfolio</h5>
+              <p>
+                From architectural city residences to waterfront retreats, explore
+                carefully presented homes across premier Australian postcodes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="space" />
+
+    <section class="popular">
+      <div data-reveal>
+        <span class="eyebrow">Explore By Region</span>
+        <h2>Popular Searches</h2>
+      </div>
+      <div class="popular-grid">
+        <div class="popular-item" data-reveal data-delay="0">
+          <div class="item-grid">
+            <img src="../assets/q-6.png" alt="Sydney properties" class="item-img" />
+            <div class="grid-text">
+              <h4>Sydney</h4>
+              <div class="listing">
+                <div class="listing-flex">
+                  <p><span data-counter="12500">12,500</span> Listings</p>
+                </div>
+                <div class="listing-flex">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="popular-item" data-reveal data-delay="60">
+          <div class="item-grid">
+            <img src="../assets/q-5.png" alt="Brisbane properties" class="item-img" />
+            <div class="grid-text">
+              <h4>Brisbane</h4>
+              <div class="listing">
+                <div class="listing-flex">
+                  <p><span data-counter="12500">12,500</span> Listings</p>
+                </div>
+                <div class="listing-flex">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="popular-item" data-reveal data-delay="120">
+          <div class="item-grid">
+            <img src="../assets/q-4.png" alt="New South Wales properties" class="item-img" />
+            <div class="grid-text">
+              <h4>New South Wales</h4>
+              <div class="listing">
+                <div class="listing-flex">
+                  <p><span data-counter="12500">12,500</span> Listings</p>
+                </div>
+                <div class="listing-flex">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="popular-item" data-reveal data-delay="0">
+          <div class="item-grid">
+            <img src="../assets/q-3.png" alt="Melbourne properties" class="item-img" />
+            <div class="grid-text">
+              <h4>Melbourne</h4>
+              <div class="listing">
+                <div class="listing-flex">
+                  <p><span data-counter="12500">12,500</span> Listings</p>
+                </div>
+                <div class="listing-flex">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="popular-item" data-reveal data-delay="60">
+          <div class="item-grid">
+            <img src="../assets/q-2.png" alt="Perth properties" class="item-img" />
+            <div class="grid-text">
+              <h4>Perth</h4>
+              <div class="listing">
+                <div class="listing-flex">
+                  <p><span data-counter="12500">12,500</span> Listings</p>
+                </div>
+                <div class="listing-flex">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="popular-item" data-reveal data-delay="120">
+          <div class="item-grid">
+            <img src="../assets/q-1.png" alt="Queensland properties" class="item-img" />
+            <div class="grid-text">
+              <h4>Queensland</h4>
+              <div class="listing">
+                <div class="listing-flex">
+                  <p><span data-counter="12500">12,500</span> Listings</p>
+                </div>
+                <div class="listing-flex">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="request">
+      <div class="request-flex" data-reveal>
+        <div class="request-flex-column">
+          <span class="eyebrow eyebrow--light">Advisory &amp; Valuation</span>
+          <h4>Request An Appraisal</h4>
+          <p>
+            Start your property conversation today to receive valuable advice
+            and the best result.
+          </p>
+          <a href="people.html" class="learn">Request Now</a>
+        </div>
+        <div class="request-img">
+          <img src="../assets/rr-11.png" alt="TCB Realty Advisor" class="request-image" />
+        </div>
+      </div>
+    </section>
+
+    <hr class="space" />
+
+    <section class="link" data-reveal>
+      <h3>Popular Links</h3>
+      <div class="link-flex">
+        <div class="popular-link">
+          <h5>Popular Locations</h5>
+          <p>Harbourfront Sydney, Gold Coast Canals, and Southern Highlands estates.</p>
+        </div>
+        <div class="popular-link">
+          <h5>Popular Cities</h5>
+          <p>Sydney, Brisbane, Melbourne, Perth, and premier coastal corridors.</p>
+        </div>
+        <div class="popular-link">
+          <h5>Popular Services</h5>
+          <p>Private sales, leading auctioneers, TCB Studios media, and Concierge.</p>
+        </div>
+        <div class="popular-link">
+          <h5>Global Network</h5>
+          <p>Cross-border representation across Australia, USA, Hong Kong, Singapore, and New Zealand.</p>
+        </div>
+      </div>
+      <div class="para-side">
+        <div>
+          <h4 class="dark">Seamless Buying &amp; Transparent Bidding</h4>
+          <p class="light">
+            Our platform empowers qualified buyers to inspect architectural homes,
+            submit offers directly, and stay informed throughout every milestone
+            of the transaction.
+          </p>
+        </div>
+        <div>
+          <h4 class="dark">Integrated Campaign &amp; Concierge Delivery</h4>
+          <p class="light">
+            Vendors benefit from cinematic TCB Studios storytelling, strategic
+            marketing reach, and white-glove concierge preparation tailored to
+            each residence.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="last-page">
+      <div class="last-bg" data-reveal>
+        <div class="last-bg-img inverted-radiuss"></div>
+        <div class="centre">
+          <div class="centre-text">
+            <span class="eyebrow">Weekly Dispatch</span>
+            <h3>Newsletter</h3>
+            <p>
+              Get our best luxury recommendations and expert advice sent
+              straight to your inbox every week.
+            </p>
+            <div class="last-page-flex">
+              <input type="email" placeholder="Email Address" aria-label="Email address" />
+              <button class="learn-last" type="button">Subscribe To Our Newsletter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer">
+        <div class="footer-flex">
+          <h5>Quick Links</h5>
+          <a href="../index.html">Home</a>
+          <a href="trial.html">Luxury Marketplace</a>
+          <a href="tcb.html">TCB Studio</a>
+          <a href="about.html">About Us</a>
+          <a href="concierge.html">Concierge</a>
+          <a href="practice.html">Real Estate Marketplace</a>
+        </div>
+        <div class="footer-flex">
+          <h5>Luxury Marketplace</h5>
+          <a href="practice.html">Buy</a>
+          <a href="service.html">Sell</a>
+        </div>
+        <div class="footer-flex">
+          <h5>About Us</h5>
+          <a href="about.html">Our Story</a>
+          <a href="people.html">Our People</a>
+          <a href="service.html">Our Services</a>
+          <a href="inter.html">International Services</a>
+        </div>
+        <div class="footer-flex">
+          <h5>Download TCB Apps</h5>
+          <a href="../index.html">Get it on Appstore</a>
+          <a href="../index.html">Download it on Playstore</a>
+        </div>
+      </div>
+      <hr class="header-2" />
+      <div class="last-line">
+        <div class="line-logo"></div>
+        <p>© 2024 TCB Realty &amp; Luxury Marketplace. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="../js/dropdown.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/features.js"></script>
+    <script src="../js/listings.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>
