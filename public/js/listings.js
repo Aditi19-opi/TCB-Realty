@@ -269,6 +269,11 @@
     }
   }
 
+  window.TCBOpenPropertyById = function (id) {
+    const found = CATALOG.find((c) => c.id === id);
+    if (found) openPropertyModal(found);
+  };
+
   function createPropertyCard(item, delay) {
     const card = document.createElement("div");
     card.className = "container-flex-1 is-revealed";

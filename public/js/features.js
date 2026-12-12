@@ -43,11 +43,23 @@
   };
 
   /* ------------------------------------------------------------------------
-     2. Side-by-Side Property Comparison (up to 3 residences)
+     2. Side-by-Side Property Comparison (Persisted, Dock, Toolbar Tab & Modal)
      ------------------------------------------------------------------------ */
-  const compareIds = [];
+  const STORAGE_COMPARE = "tcb_compare_listings";
+  let compareIds = [];
+  try {
+    const raw = localStorage.getItem(STORAGE_COMPARE);
+    if (raw) compareIds = JSON.parse(raw).slice(0, 3);
+  } catch {}
+
   let compareDock = null;
   let compareModal = null;
+
+  function saveCompareIds() {
+    try {
+      localStorage.setItem(STORAGE_COMPARE, JSON.stringify(compareIds));
+    } catch {}
+  }
 
   function ensureCompareDock() {
     if (compareDock) return;
@@ -64,6 +76,7 @@
 
     compareDock.querySelector("#clearCompareBtn").addEventListener("click", () => {
       compareIds.length = 0;
+      saveCompareIds();
       syncCompareUI();
     });
 
@@ -76,6 +89,11 @@
     if (countEl) {
       countEl.textContent = `${compareIds.length}/3`;
     }
+    const toolbarCount = document.getElementById("toolbarCompareCount");
+    const toolbarTab = document.getElementById("toolbarCompareTab");
+    if (toolbarCount) toolbarCount.textContent = String(compareIds.length);
+    if (toolbarTab) toolbarTab.classList.toggle("has-items", compareIds.length > 0);
+
     compareDock.classList.toggle("is-visible", compareIds.length > 0);
     document.querySelectorAll(".card-compare-btn").forEach((btn) => {
       const id = btn.getAttribute("data-compare-id");
@@ -97,36 +115,33 @@
       compareIds.push(id);
       window.TCBToast.show("Added to side-by-side comparison.", "fa-scale-balanced");
     }
+    saveCompareIds();
     syncCompareUI();
   }
 
-  function openCompareModal() {
+  function renderCompareContents() {
     const catalog = (api && api.FALLBACK_CATALOG) || [];
     const items = compareIds.map((id) => catalog.find((c) => c.id === id)).filter(Boolean);
-    if (items.length === 0) return;
+    const wrap = document.getElementById("compareTableWrap");
+    const mobileWrap = document.getElementById("compareMobileCards");
+    if (!wrap || !mobileWrap) return;
 
-    if (!compareModal) {
-      compareModal = document.createElement("div");
-      compareModal.className = "tcb-modal-backdrop";
-      compareModal.id = "compareModalBackdrop";
-      compareModal.innerHTML =
-        '<div class="tcb-modal" role="dialog" aria-modal="true" style="padding:28px;">' +
-        '  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">' +
-        '    <div><span class="eyebrow">Side-by-Side Analysis</span><h3 style="font-family:var(--font-display);font-size:1.9rem;">Property Comparison</h3></div>' +
-        '    <button type="button" class="tcb-modal-close" style="position:static;" aria-label="Close comparison"><i class="fa-solid fa-xmark"></i></button>' +
-        "  </div>" +
-        '  <div class="compare-table-wrap" id="compareTableWrap"></div>' +
+    if (items.length === 0) {
+      const emptyHtml =
+        '<div style="text-align:center;padding:36px 16px;">' +
+        '  <i class="fa-solid fa-scale-balanced" style="font-size:2rem;color:var(--accent-gold);margin-bottom:12px;"></i>' +
+        '  <h4 style="margin-bottom:6px;">No residences selected to compare</h4>' +
+        '  <p style="font-size:0.88rem;color:var(--ink-secondary);">Tap "+ Compare" on up to 3 property cards to analyze price, area, and specs side by side.</p>' +
         "</div>";
-      document.body.appendChild(compareModal);
-      compareModal.querySelector(".tcb-modal-close").addEventListener("click", () => {
-        compareModal.classList.remove("is-open");
-      });
-      compareModal.addEventListener("click", (e) => {
-        if (e.target === compareModal) compareModal.classList.remove("is-open");
-      });
+      wrap.innerHTML = emptyHtml;
+      mobileWrap.innerHTML = emptyHtml;
+      return;
     }
 
-    const wrap = document.getElementById("compareTableWrap");
+    const bestValueItem = items
+      .filter((i) => i.areaSqm > 0)
+      .sort((a, b) => a.price / a.areaSqm - b.price / b.areaSqm)[0];
+
     const rows = [
       { label: "Location", render: (i) => i.location },
       { label: "Guide Price", render: (i) => `<strong>${formatAUD(i.price)}</strong>` },
@@ -137,13 +152,24 @@
       { label: "Floor / Land", render: (i) => i.area },
       {
         label: "Est. Price / sqm",
-        render: (i) => (i.areaSqm ? formatAUD(Math.round(i.price / i.areaSqm)) + "/sqm" : "—")
+        render: (i) => {
+          const val = i.areaSqm ? formatAUD(Math.round(i.price / i.areaSqm)) + "/sqm" : "—";
+          const isBest = items.length > 1 && bestValueItem && bestValueItem.id === i.id;
+          return isBest ? `${val}<span class="compare-best-tag">Best Value</span>` : val;
+        }
       }
     ];
 
-    let html = '<table class="compare-table"><thead><tr><th>Metric</th>';
+    let html = '<table class="compare-table"><thead><tr><th>Property</th>';
     items.forEach((i) => {
-      html += `<th>${i.title}</th>`;
+      const thumb = api ? api.resolveAsset(i.image) : i.image;
+      html +=
+        `<th><div class="compare-col-head">` +
+        `  <div class="compare-col-thumb"><img src="${thumb}" alt="${i.title}" />` +
+        `    <button type="button" class="compare-remove-btn" data-remove-compare="${i.id}" aria-label="Remove ${i.title}"><i class="fa-solid fa-xmark"></i></button>` +
+        `  </div>` +
+        `  <span>${i.title}</span>` +
+        `</div></th>`;
     });
     html += "</tr></thead><tbody>";
     rows.forEach((r) => {
@@ -153,17 +179,101 @@
       });
       html += "</tr>";
     });
-    html += "</tbody></table>";
+    html += '<tr><td></td>';
+    items.forEach((i) => {
+      html += `<td><button type="button" class="learn compare-inspect-btn" data-inspect-id="${i.id}" style="padding:7px 14px;">Inspect / Offer</button></td>`;
+    });
+    html += "</tr></tbody></table>";
     wrap.innerHTML = html;
+
+    // Responsive mobile comparison cards
+    mobileWrap.innerHTML = "";
+    items.forEach((i) => {
+      const thumb = api ? api.resolveAsset(i.image) : i.image;
+      const isBest = items.length > 1 && bestValueItem && bestValueItem.id === i.id;
+      const ppsqm = i.areaSqm ? formatAUD(Math.round(i.price / i.areaSqm)) + "/sqm" : "—";
+      const card = document.createElement("div");
+      card.className = "compare-mobile-card";
+      card.innerHTML =
+        `<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">` +
+        `  <img src="${thumb}" alt="${i.title}" style="width:76px;height:62px;object-fit:cover;border-radius:8px;flex-shrink:0;" />` +
+        `  <div style="flex:1;min-width:0;">` +
+        `    <h4 style="font-size:0.95rem;">${i.title}</h4>` +
+        `    <p style="font-size:0.78rem;color:var(--ink-secondary);">${i.location}</p>` +
+        `  </div>` +
+        `  <button type="button" class="shortlist-remove" data-remove-compare="${i.id}" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button>` +
+        `</div>` +
+        `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:0.8rem;margin-bottom:10px;">` +
+        `  <div><strong>Price:</strong> ${formatAUD(i.price)}</div>` +
+        `  <div><strong>$/sqm:</strong> ${ppsqm}${isBest ? '<span class="compare-best-tag">Best</span>' : ""}</div>` +
+        `  <div><strong>Layout:</strong> ${i.beds}bd • ${i.baths}ba • ${i.cars}car</div>` +
+        `  <div><strong>Area:</strong> ${i.area} (${i.type})</div>` +
+        `</div>` +
+        `<button type="button" class="learn compare-inspect-btn" data-inspect-id="${i.id}" style="width:100%;padding:8px 14px;">Inspect / Offer</button>`;
+      mobileWrap.appendChild(card);
+    });
+
+    compareModal.querySelectorAll("[data-remove-compare]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-remove-compare");
+        compareIds = compareIds.filter((c) => c !== id);
+        saveCompareIds();
+        syncCompareUI();
+        renderCompareContents();
+      });
+    });
+
+    compareModal.querySelectorAll(".compare-inspect-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-inspect-id");
+        compareModal.classList.remove("is-open");
+        if (window.TCBOpenPropertyById) {
+          window.TCBOpenPropertyById(id);
+        }
+      });
+    });
+  }
+
+  function openCompareModal() {
+    if (!compareModal) {
+      compareModal = document.createElement("div");
+      compareModal.className = "tcb-modal-backdrop";
+      compareModal.id = "compareModalBackdrop";
+      compareModal.innerHTML =
+        '<div class="tcb-modal" role="dialog" aria-modal="true" style="padding:clamp(18px,3vw,28px);">' +
+        '  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">' +
+        '    <div><span class="eyebrow">Side-by-Side Analysis</span><h3 style="font-family:var(--font-display);font-size:1.85rem;">Property Comparison</h3></div>' +
+        '    <button type="button" class="tcb-modal-close" style="position:static;" aria-label="Close comparison"><i class="fa-solid fa-xmark"></i></button>' +
+        "  </div>" +
+        '  <div class="compare-table-wrap" id="compareTableWrap"></div>' +
+        '  <div class="compare-mobile-cards" id="compareMobileCards"></div>' +
+        "</div>";
+      document.body.appendChild(compareModal);
+      compareModal.querySelector(".tcb-modal-close").addEventListener("click", () => {
+        compareModal.classList.remove("is-open");
+      });
+      compareModal.addEventListener("click", (e) => {
+        if (e.target === compareModal) compareModal.classList.remove("is-open");
+      });
+    }
+
+    renderCompareContents();
     compareModal.classList.add("is-open");
   }
+
+  const toolbarCompareTab = document.getElementById("toolbarCompareTab");
+  if (toolbarCompareTab) {
+    toolbarCompareTab.addEventListener("click", openCompareModal);
+  }
+
+  syncCompareUI();
 
   window.TCBCompare = {
     attachToCard(card, propertyId) {
       if (!card || card.querySelector(".card-compare-btn")) return;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "card-compare-btn";
+      btn.className = "card-compare-btn" + (compareIds.includes(propertyId) ? " is-selected" : "");
       btn.setAttribute("data-compare-id", propertyId);
       btn.textContent = compareIds.includes(propertyId) ? "Comparing" : "+ Compare";
       btn.addEventListener("click", function (e) {
@@ -172,7 +282,8 @@
       });
       card.appendChild(btn);
     },
-    sync: syncCompareUI
+    sync: syncCompareUI,
+    open: openCompareModal
   };
 
   /* ------------------------------------------------------------------------
