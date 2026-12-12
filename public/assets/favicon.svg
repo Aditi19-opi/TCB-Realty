@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0E0D0C" />
+  <rect x="4" y="4" width="56" height="56" rx="11" stroke="#C8A46B" stroke-width="1.5" stroke-opacity="0.6" />
+  <path d="M16 25L32 14L48 25" stroke="#C8A46B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="32" y="43" text-anchor="middle" fill="#FAF8F5" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="600" letter-spacing="1.5">TCB</text>
+  <line x1="20" y1="49" x2="44" y2="49" stroke="#7C2525" stroke-width="2.5" stroke-linecap="round" />
+</svg>

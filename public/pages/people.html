@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e0d0c" />
+    <title>Our People — TCB Realty</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <section class="peoplePage">
+      <header class="people-header">
+        <div class="site-nav">
+          <div class="nav-topbar">
+            <div class="nav-topbar-inner">
+              <span class="nav-tagline">Australia • Private Client Advisory</span>
+              <div class="nav first">
+                <a href="practice.html">Buy</a>
+                <a href="contact.html?type=sell">Sell</a>
+                <a href="contact.html">Contact Us</a>
+              </div>
+            </div>
+          </div>
+          <nav>
+            <a href="../index.html" class="logo" aria-label="TCB Realty Home"></a>
+            <div class="wrapper">
+              <div class="nav secondnav">
+                <a href="../index.html">Home</a>
+                <a href="practice.html">Real Estate Marketplace</a>
+                <a href="trial.html">Luxury Marketplace</a>
+                <div class="nav-dropdown-wrap">
+                  <a href="about.html" class="aboutUs">
+                    About Us <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                  </a>
+                  <div class="new-dropdown people-dropdown">
+                    <a href="about.html">Our Story <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="people.html">Our People <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="service.html">Our Services <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="inter.html">International Services <i class="fa-solid fa-arrow-right"></i></a>
+                  </div>
+                </div>
+                <a href="tcb.html">TCB Studios</a>
+                <a href="concierge.html">Concierge</a>
+              </div>
+            </div>
+            <div class="nav-actions">
+              <a href="contact.html" class="nav-contact-pill">Contact</a>
+              <a href="login.html" class="icon">
+                <i class="fa-regular fa-user"></i> Log In
+              </a>
+              <button class="menu-toggle" type="button" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+              </button>
+            </div>
+          </nav>
+        </div>
+        <div class="studio">
+          <div class="menu people-menu">
+            <ul class="menu-links">
+              <li><i class="fa-solid fa-xmark remove"></i></li>
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="practice.html">Real Estate Marketplace</a></li>
+              <li><a href="trial.html">Luxury Marketplace</a></li>
+              <li class="about-data">
+                <div class="down">
+                  <div class="flex-data">
+                    <a href="about.html">About Us</a>
+                  </div>
+                  <div class="flex-data open">
+                    <i class="fa-solid fa-angle-down"></i>
+                  </div>
+                </div>
+                <ul class="dropdown-content content-show">
+                  <li><a href="people.html">Our People</a></li>
+                  <li><a href="service.html">Our Services</a></li>
+                  <li><a href="inter.html">International Services</a></li>
+                </ul>
+              </li>
+              <li><a href="tcb.html">TCB Studios</a></li>
+              <li><a href="concierge.html">Concierge</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="practice.html">Buy</a></li>
+              <li><a href="contact.html?type=sell">Sell</a></li>
+              <li><a href="login.html">Log In</a></li>
+            </ul>
+          </div>
+
+          <div class="studio-text hero-animate">
+            <span class="eyebrow eyebrow--light">Advisory &amp; Leadership</span>
+            <h1>Our People</h1>
+            <p>
+              Experienced property specialists dedicated to integrity,
+              discretion, and benchmark outcomes.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section class="meet">
+        <div data-reveal>
+          <span class="eyebrow">Leadership Team</span>
+          <h1>Meet Our People</h1>
+        </div>
+        <div class="meet-flex">
+          <div class="meet-item" data-reveal data-delay="0">
+            <img src="../assets/mr.png" alt="John Doe" />
+            <h3>John Doe</h3>
+            <p>Managing Director &amp; Principal Advisor</p>
+          </div>
+          <div class="meet-item" data-reveal data-delay="80">
+            <img src="../assets/rr-11.png" alt="Roman Ajello" />
+            <h3>Roman Ajello</h3>
+            <p>Head of Luxury Sales</p>
+          </div>
+          <div class="meet-item" data-reveal data-delay="160">
+            <img src="../assets/c-4.png" alt="Dante Russo" />
+            <h3>Dante Russo</h3>
+            <p>Director of Auctions &amp; Concierge</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="swim"></div>
+
+      <section class="our">
+        <div class="our-story">
+          <div class="story-text help" data-reveal>
+            <span class="eyebrow">Private Consultation</span>
+            <h2>Let Us Help You</h2>
+            <form class="inquiry-form" novalidate>
+              <div class="field-wrap">
+                <select name="inquiry" id="inquiry" aria-label="Inquiry Type" required>
+                  <option value="" disabled selected>Select Your Inquiry Type</option>
+                  <option value="buy">I am looking to Buy</option>
+                  <option value="sell">I am looking to Sell</option>
+                  <option value="other">Other Inquiry</option>
+                </select>
+                <span class="field-error" data-error-for="inquiry"></span>
+              </div>
+              <div class="grid-input">
+                <div class="field-wrap">
+                  <input type="text" name="firstName" placeholder="First Name *" aria-label="First Name" required />
+                  <span class="field-error" data-error-for="firstName"></span>
+                </div>
+                <div class="field-wrap">
+                  <input type="text" name="lastName" placeholder="Last Name *" aria-label="Last Name" required />
+                  <span class="field-error" data-error-for="lastName"></span>
+                </div>
+                <div class="field-wrap">
+                  <input type="email" name="email" placeholder="Email Address *" aria-label="Email Address" required />
+                  <span class="field-error" data-error-for="email"></span>
+                </div>
+                <div class="field-wrap">
+                  <input type="tel" name="phone" placeholder="Phone Number *" aria-label="Phone Number" required />
+                  <span class="field-error" data-error-for="phone"></span>
+                </div>
+              </div>
+              <div class="field-wrap">
+                <textarea
+                  name="message"
+                  id="message"
+                  cols="30"
+                  rows="5"
+                  maxlength="500"
+                  placeholder="Your Message (min 15 characters) *"
+                  aria-label="Your Message"
+                  required
+                ></textarea>
+                <div class="char-counter-row">
+                  <span class="field-error" data-error-for="message"></span>
+                  <span class="char-counter" id="messageCharCounter">0 / 500</span>
+                </div>
+              </div>
+              <button type="submit" class="learn">Inquire Now</button>
+              <div class="form-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+          <div class="story-text" data-reveal data-delay="120">
+            <img src="../assets/p-5.png" alt="TCB Realty landscaped estate consultation" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <section class="tags">
+        <div class="tags-flex">
+          <div class="tags-item"><img src="../assets/t-7.png" alt="Partner brand" class="tags-img" /></div>
+          <div class="tags-item"><img src="../assets/t-6.png" alt="Partner brand" class="tags-img" /></div>
+          <div class="tags-item"><img src="../assets/t-5.png" alt="Partner brand" class="tags-img" /></div>
+          <div class="tags-item"><img src="../assets/t-4.png" alt="Partner brand" class="tags-img" /></div>
+          <div class="tags-item"><img src="../assets/t-3.png" alt="Partner brand" class="tags-img" /></div>
+          <div class="tags-item"><img src="../assets/t-2.png" alt="Partner brand" class="tags-img" /></div>
+          <div class="tags-item"><img src="../assets/t-1.png" alt="Partner brand" class="tags-img" /></div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer">
+          <div class="footer-flex">
+            <h5>Quick Links</h5>
+            <a href="../index.html">Home</a>
+            <a href="trial.html">Luxury Marketplace</a>
+            <a href="tcb.html">TCB Studio</a>
+            <a href="about.html">About Us</a>
+            <a href="concierge.html">Concierge</a>
+            <a href="practice.html">Real Estate Marketplace</a>
+          </div>
+          <div class="footer-flex">
+            <h5>Luxury Marketplace</h5>
+            <a href="practice.html">Buy</a>
+            <a href="service.html">Sell</a>
+          </div>
+          <div class="footer-flex">
+            <h5>About Us</h5>
+            <a href="about.html">Our Story</a>
+            <a href="people.html">Our People</a>
+            <a href="service.html">Our Services</a>
+            <a href="inter.html">International Services</a>
+          </div>
+          <div class="footer-flex">
+            <h5>Download TCB Apps</h5>
+            <a href="../index.html">Get it on Appstore</a>
+            <a href="../index.html">Download it on Playstore</a>
+          </div>
+        </div>
+        <hr class="header-2" />
+        <div class="last-line">
+          <div class="line-logo"></div>
+          <p>© 2024 TCB Realty &amp; Luxury Marketplace. All rights reserved.</p>
+        </div>
+      </footer>
+    </section>
+    <script src="../js/api.js"></script>
+    <script src="../js/features.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>
